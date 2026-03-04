@@ -1,0 +1,37 @@
+{
+  // Inherit shared settings (including path aliases) from the base config.
+  // The root `tsconfig.json` contains the `paths` mapping that makes
+  // imports like "@/components/..." resolvable. The app config was being
+  // loaded directly by editors/build tools and did not know about that
+  // mapping, hence the "Cannot find module '@/components/ui/toast'"
+  // error reported in `use-toast.ts`. Extending the base config ensures the
+  // alias is applied everywhere.
+  "extends": "./tsconfig.json",
+
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
+    "target": "ES2022",
+    "useDefineForClassFields": true,
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "types": ["vite/client"],
+    "skipLibCheck": true,
+
+    /* Bundler mode */
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+    "jsx": "react-jsx",
+
+    /* Linting */
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "erasableSyntaxOnly": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedSideEffectImports": true
+  },
+  "include": ["src"]
+}
